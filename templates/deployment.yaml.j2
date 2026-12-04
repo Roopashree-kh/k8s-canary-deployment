@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-{{ track }}
+  namespace: {{ k8s_namespace }}
+spec:
+  replicas: {{ replicas }}
+  selector:
+    matchLabels:
+      app: demo
+      track: {{ track }}
+  template:
+    metadata:
+      labels:
+        app: demo
+        track: {{ track }}
+    spec:
+      containers:
+        - name: app
+          image: canary-app:{{ version }}
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
