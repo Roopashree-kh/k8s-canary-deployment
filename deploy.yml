@@ -3,6 +3,7 @@
   connection: local
   gather_facts: false
   vars:
+    dockerhub_user: roopashreekh
     k8s_namespace: default
     stable_replicas: 9
     canary_replicas: 1

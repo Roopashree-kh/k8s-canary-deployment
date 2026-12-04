@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: canary-app:{{ version }}
-          imagePullPolicy: Never
+          image: {{ dockerhub_user }}/canary-app:{{ version }}
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
